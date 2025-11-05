@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # Backend service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - LLM_PROVIDER=groq
+      - EMBEDDING_MODEL=openai-embedding-3-small
+      - VECTOR_DB=chroma
+      - DB_PATH=/app/data/progress.db
+    volumes:
+      - ./backend:/app
+      - backend_data:/app/data
+    networks:
+      - aitutor-network
+    restart: unless-stopped
+
+  # Frontend service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - aitutor-network
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Vector database (Chroma)
+  chroma:
+    image: ghcr.io/chroma-core/chroma:latest
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - CHROMA_SERVER_AUTHN_CREDENTIALS_FILE=/chroma/server.htpasswd
+      - CHROMA_SERVER_AUTHN_PROVIDER=chromadb.auth.basic_authn.BasicAuthenticationServerProvider
+    networks:
+      - aitutor-network
+    restart: unless-stopped
+
+volumes:
+  backend_data:
+  chroma_data:
+
+networks:
+  aitutor-network:
+    driver: bridge

@@ -1,0 +1,35 @@
+# FastAPI and ASGI server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Data handling and validation
+pydantic==2.5.0
+pandas==2.1.4
+
+# LLM and AI libraries (for future phases)
+langchain==0.1.0
+langchain-groq==0.0.1
+groq==0.4.1
+
+# Vector database and embeddings
+chromadb==0.4.18
+sentence-transformers==2.2.2
+
+# File handling
+python-multipart==0.0.6
+PyPDF2==3.0.1
+
+# Database
+sqlite3  # Built into Python
+sqlalchemy==2.0.23
+
+# Environment and configuration
+python-dotenv==1.0.0
+
+# Testing
+pytest==7.4.3
+httpx==0.25.2  # For testing FastAPI
+
+# Development
+black==23.11.0  # Code formatting
+flake8==6.1.0   # Linting
